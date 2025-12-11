@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff8bbd, #ff5f9e);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Caja principal */
+.container {
+    animation: fadeIn 1s ease;
+    z-index: 10;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.7); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Botones */
+.buttons button {
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff2e6c;
+    color: white;
+}
+
+#noBtn {
+    background: white;
+    border: 2px solid black;
+    position: absolute;
+}
+
+/* Pantalla TE AMO */
+#loveBox {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.bigLove {
+    font-size: 50px;
+    color: white;
+    text-shadow: 0 0 10px #ff9cc8;
+}
+
+/* Corazones flotando */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hearts::before,
+.hearts::after {
+    content: "❤️";
+    position: absolute;
+    font-size: 40px;
+    animation: float 4s linear infinite;
+    opacity: 0.8;
+}
+
+.hearts::before {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.hearts::after {
+    left: 70%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from { top: 110%; transform: translateX(0) rotate(0deg); }
+    to   { top: -10%; transform: translateX(20px) rotate(360deg); }
+}
+
+/* Oculto */
+.hidden {
+    display: none;
+}
